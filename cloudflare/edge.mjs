@@ -22,8 +22,12 @@ function rust(obj){
 const codes={invalid:400,unavailable:503,pending:202,verified:200,mismatch:200};
 export default {async fetch(req,env){
  const u=new URL(req.url),p=u.pathname;
+ const appOrigin='https://quietinvoice-app.pages.dev',marketingOrigin='https://quietinvoice-qday.pages.dev';
+ const isApp=u.hostname==='quietinvoice-app.pages.dev'||u.hostname.endsWith('.quietinvoice-app.pages.dev');
+ if(/^\/legacy(?:[/.]|$)/i.test(p))return Response.redirect(appOrigin+'/login',302);
+ if(!isApp&&/^\/(?:app|login|workspace|dashboard)(?:[/.]|$)/i.test(p))return Response.redirect(appOrigin+'/login',302);
  if(!p.startsWith('/api/'))return env.ASSETS.fetch(req);
- if(req.method==='GET'&&p==='/api/config')return json(config);
+ if(req.method==='GET'&&p==='/api/config')return json({...config,role:isApp?'app':'marketing',appOrigin,marketingOrigin,...(isApp&&/^[a-zA-Z0-9_-]{12,128}$/.test(env.PRIVY_APP_ID||'')?{privyAppId:env.PRIVY_APP_ID}:{})});
  if(req.method==='GET'&&p==='/api/health')return json({ok:true,service:'quietinvoice',readOnly:true,runtime:'Cloudflare Pages / Rust WASM'});
  if(p!=='/api/verify')return json({error:'Not found'},404);
  if(req.method!=='POST')return json({error:'Use POST'},405);

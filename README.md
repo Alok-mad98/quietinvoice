@@ -12,6 +12,14 @@ A contractor sends a bill. Finance needs to prove it was paid. The public does n
 
 [**Open the Cloudflare demo**](https://quietinvoice-qday.pages.dev/)
 
+## One repo, two surfaces
+
+- [Public landing and Services](https://quietinvoice-qday.pages.dev/#services): explains the product without loading a wallet or showing the payment desk.
+- [App sign-in](https://quietinvoice-app.pages.dev/login): the separate Privy entry point. The app opens the payment workspace only after a Privy session.
+- Both builds use this repository. React and TypeScript render the screens; Rust independently checks public Aevum settlement.
+
+The dedicated QuietInvoice Privy app has wallet login enabled. Google is disabled in its dashboard and is not offered as a working option. The public explorer proof and read-only agent command do not require sign-in.
+
 ## One payment you can check
 
 | Fact | Project evidence |
@@ -28,7 +36,7 @@ The project used a local test signer for this payment. It was **not** a test of 
 
 ## Try both sides of the receipt
 
-1. Open the **payment desk**. Choose **Run no-funds example**. You do not need an account or a wallet for this step.
+1. Open the [app sign-in](https://quietinvoice-app.pages.dev/login) and connect a test wallet through Privy. In the payment desk, choose **Run no-funds example**. It does not move funds.
 2. Choose **Review here**, then **Open private details**. Try an unrelated key. The payment fields stay visible, but the other key cannot open the invoice.
 3. To make a new test payment, obtain a reviewer's public key through a trusted channel. Enter fictional details. Check the recipient and amount at the wallet prompt before approving.
 4. Check the transfer in the explorer. Give the sealed receipt to the reviewer through a trusted channel. The reviewer keeps their private key.
@@ -78,7 +86,7 @@ docker run --rm -p 127.0.0.1:8789:8789 quietinvoice
 
 **Windows package:** extract the runnable archive and open `Run-QuietInvoice.cmd`. A fresh account or paid API key is not necessary for the no-funds demo. For a real test transfer, use an EVM wallet with tQDAY and tUSD8 from the [official faucet](https://faucet.qday.info/). Do not use mainnet assets.
 
-**Optional sign-in:** the existing Privy configuration allows wallet login; Google OAuth was disabled when checked. Do not claim that Google sign-in works until it is enabled and tested for the intended origin. The browser-wallet path does not require Privy. [Privy setup and limits →](evidence/privy-setup.md)
+**Privy sign-in:** The hosted app requires a real Privy session. The dedicated QuietInvoice app supports wallet login; Google was disabled when checked. See [Privy setup and limits](evidence/privy-setup.md).
 
 ## Tests
 
@@ -111,4 +119,4 @@ The [Cloudflare Pages demo](https://quietinvoice-qday.pages.dev/) runs the Rust 
 node scripts/agent-verify.mjs --cloud --example
 ```
 
-The public site uses external test wallets and the no-funds example. It does not advertise hosted Privy or Google sign-in.
+The public landing does not load Privy. The separate hosted app uses the dedicated QuietInvoice Privy app for wallet sign-in.

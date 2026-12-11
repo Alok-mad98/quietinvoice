@@ -1,13 +1,10 @@
 # QuietInvoice on Cloudflare Pages
 
-The frontend and a read-only verifier run at the same origin. Pages serves the React build and legacy fallback. A small Pages Function fetches data from the fixed official Aevum RPC. Rust compiled to WebAssembly validates user inputs and the tUSD8 Transfer log using the native backend's `Expected`, `Check`, `validate`, and `inspect` implementation. The edge also checks the canonical block hash and number. There is no signing endpoint, arbitrary RPC URL, invoice plaintext, key storage, or database.
+The public story and the private workspace use different Pages projects. Use `quietinvoice-qday.pages.dev` for the public site and `quietinvoice-app.pages.dev/login` for sign-in. No domain purchase is needed. A host check in the Worker controls the role returned by `GET /api/config`. Marketing does not return an app ID. The app reads only a dedicated QuietInvoice `PRIVY_APP_ID` Pages runtime binding. Without it the app stays locked. Never use another project's identifier or a Privy app secret. Allow the exact production origin in Privy; preview origins require separate explicit configuration.
 
-## Reproduce on Windows
+Build the Vite frontend, install the Rust wasm32-unknown-unknown target, and make Wrangler available. Supply Cloudflare credentials in the deploying process only. From PowerShell:
 
-1. Build the frontend first (`cd frontend`, `npm ci`, `npm run build`).
-2. Install the `wasm32-unknown-unknown` Rust target and Wrangler CLI. The tested Wrangler version is 4.90.1.
-3. Set Cloudflare's standard CLI environment variables for this process (do not save them in the repository).
-4. Run `cloudflare/prepare-and-deploy.ps1`. The script stages only the built site, the legacy public app, and the compiled verifier in a fresh ignored directory. It deploys to an existing Pages project named `quietinvoice-qday`.
-5. Test `GET /api/health`, `GET /api/config`, and `POST /api/verify`. Use `application/json` and only public settlement fields. Verification requires a working official RPC; an outage is not confirmation.
+    ./cloudflare/prepare-and-deploy.ps1 -Role app -Branch review-split
+    ./cloudflare/prepare-and-deploy.ps1 -Role marketing -Branch review-split
 
-The public demo uses no embedded wallet key and does not rely on Privy sessions. Use an injected test wallet for a new transfer. The public proof can be viewed without a login or payment. One official RPC is a trust dependency, and a matching transfer does not authenticate the author of an invoice.
+Preview is the default. Only after tests and approval, specify `-Branch main -Production` to update the relevant live project. Keep the previous immutable deployment URL for recovery. The script stages only the built Vite bundle, Rust WASM, the Pages Worker and routing/headers in a fresh ignored folder. No legacy desk is copied. The legacy URLs redirect to sign-in. The public Worker reads the fixed Aevum RPC and checks the canonical block and token transfer via Rust WASM; it never signs a payment. The public verifier accepts only public settlement fields at POST /api/verify. A matching transfer does not identify the author of the invoice. An RPC failure is not proof.
