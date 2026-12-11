@@ -120,3 +120,12 @@ node scripts/agent-verify.mjs --cloud --example
 ```
 
 The public landing does not load Privy. The separate hosted app uses the dedicated QuietInvoice Privy app for wallet sign-in.
+
+## QDay demo video
+
+- [Watch the demo](https://qday-video.quietinvoice-qday.pages.dev/) (captioned)
+- [Download the MP4 and captions](https://github.com/Alok-mad98/quietinvoice/releases/tag/qday-demo-2026)
+- [Open the separate live payment app](https://quietinvoice-app.pages.dev/login)
+- [Inspect the real Aevum testnet transfer](https://explorer-test.qday.info/tx/0xebaaeb882855afb0c7b9786b6ec43eedd4862119ddc84dbd8d9448058f5684ad)
+
+The video shows a fictional no-funds invoice and a separate, real 0.01 test tUSD8 transfer (block 5382228). The public ledger exposes payment addresses and amounts. ML-KEM-768 protects the reviewer-only work details, not the wallet or on-chain data.
