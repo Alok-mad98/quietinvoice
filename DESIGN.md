@@ -19,4 +19,5 @@ The demo wallet signs only the Aevum test transfer. It is not installed in the w
 - [Portfolio motion](https://www.instagram.com/reel/Dgdf7OCBXHL/): use a small dot-matrix reveal as a transition, not as a surface behind every bit of text.
 - [The 60/30/10 palette](https://www.instagram.com/reel/DgA1lE8xWcG/): use the accent sparingly.
 
-Four shared links resolved. The third share link did not open. These notes describe the reviewed captions and available visuals, not a full playthrough of all five links.
+Four share links resolved and were played to the end in the public Instagram player at normal speed. The third share link remained unavailable. Monid did not return a video.
+The full-screen menu uses opposing diagonal movement: the page moves down-left as the menu enters from the upper right. Closing reverses that movement. Reduced-motion mode shows and closes the same menu without translation.
