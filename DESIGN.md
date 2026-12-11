@@ -66,3 +66,10 @@ Hallmark and Unslop are design checks, not runtime components. Hairline and Astr
 - The Services section starts with three broad paper panels. On larger screens they layer while you scroll. The interactive document filmstrip follows as a separate illustration. Smaller screens and reduced motion use a simpler layout.
 - Three full-width cuts separate the product chapters. Their panels move, but do not cover headings, links, payments or other controls.
 - The hosted payment workspace remains separate from the landing page. See the app for the account overview, test payment desk, and labeled project receipt. Testnet balances and demo receipts are not personal payment history.
+
+
+## Payment workspace component pass
+
+The wallet uses the [shadcn Card registry](https://ui.shadcn.com/r/styles/new-york-v4/card.json) with local CSS. The account panel adapts the [beUI Wallet Card](https://beui.dev/components/blocks/wallet-card): actual payer selection or address copy, never a simulated balance. The [ReactDrops Liquid Glass Logo](https://reactdrops.dev/components/text-reveal/liquid-glass-logo) renders only the original QuietInvoice mark, not private wallet data. To include that optional effect, run `node scripts/prepare-reactdrops.mjs` from `frontend` before building; without it, or with reduced motion, the static mark works. The public repository does not bundle reusable ReactDrops source.
+
+The review flow adapts the plus-icon disclosure of [BundUI Accordion](https://bundui.io/components/accordion) and the fast, localized transitions of [beUI Motion](https://beui.dev/components/motion). The unsigned draft shows amount, full recipient, and test network before the wallet prompt. Secondary notes open on demand. ThinkUI was checked as a reference index; its public pages did not provide a signed-in payment screen.

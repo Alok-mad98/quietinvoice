@@ -27,3 +27,9 @@ See frontend/package-lock.json for transitive and development versions.
 Hallmark, Unslop, 23rd.dev, and the Vooban site were design references.
 No external animation code was copied from those references.
 The original 3D receipt uses Three.js 0.187.0 (MIT). ThreeUI was a design reference; no component code or assets were copied.
+
+The adapted shadcn/ui Card registry source is MIT; its copyright and license
+are in frontend/public/shadcn-MIT.txt. Optional ReactDrops Liquid Glass Logo
+is prepared from the origin registry into an ignored local source directory
+and used only as an integrated browser-delivered app effect. Its terms are at
+https://reactdrops.dev/license.txt. The upstream source is not in this repo.

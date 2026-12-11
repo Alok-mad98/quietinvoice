@@ -1,0 +1,21 @@
+/* Payment desk: use transparent material outside the money fields, not behind them. */
+.pc-shell #desk .qi-transfer-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;background:#f3f5f0;border:1px solid #c8d1c6;border-radius:12px;padding:14px 16px;margin:10px 0 18px}
+.qi-transfer-strip span,.qi-ticket dt{display:block;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#4d6255}
+.pc-shell #desk .qi-transfer-strip strong{display:block;color:#17291f;font:650 clamp(21px,2.7vw,32px)/1.1 system-ui,sans-serif;letter-spacing:-.05em;padding-top:4px}
+.pc-shell #desk .qi-network{font:600 11px/1.35 ui-monospace,monospace;color:#2d513a;background:#e3ece0;border:1px solid #becfb9;border-radius:24px;padding:6px 9px;white-space:nowrap}
+.pc-shell #desk .qi-ticket{margin:13px 0;background:#fff;border:1px solid #c8d2c5;border-radius:11px;padding:0 14px}
+.qi-ticket>div{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px;padding:10px 0;align-items:baseline}
+.qi-ticket>div+div{border-top:1px solid #e2e6df}
+.qi-ticket dd{margin:0;font:550 13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;color:#21382a}
+.pc-shell #desk .qi-transfer-disclosure{margin:12px 0;border:1px solid #cbd4c8;border-radius:10px;background:#f8faf6;color:#22372b}
+.pc-shell #desk .qi-transfer-disclosure summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;min-height:46px;font:600 13px/1.4 system-ui,sans-serif;color:inherit}
+.qi-transfer-disclosure summary::-webkit-details-marker{display:none}
+.qi-transfer-disclosure summary::after{content:"+";font:500 21px/1 ui-monospace,monospace;color:#426349}
+.qi-transfer-disclosure[open]>summary::after{content:"−"}
+.pc-shell #desk .qi-disclosure-body{padding:0 13px 12px;animation:qi-note-open .18s ease-out}
+.pc-shell #desk .qi-disclosure-body p{margin:0}
+.pc-shell #desk #preview{font-size:14px;line-height:1.5;color:#293f32}
+.pc-shell #desk #recipient,.pc-shell #desk #tx{font-family:ui-monospace,monospace}
+@keyframes qi-note-open{from{opacity:.4;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pc-shell #desk .qi-disclosure-body{animation:none}}
+@media(max-width:500px){.pc-shell #desk .qi-transfer-strip{padding:12px}.qi-ticket>div{grid-template-columns:65px minmax(0,1fr)}}
