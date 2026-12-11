@@ -1,0 +1,18 @@
+.qi-intro{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;background:#222421;color:#f2efe4;isolation:isolate;animation:qi-intro-exit .26s cubic-bezier(.61,.03,.73,.44) .52s both}
+.qi-intro-lock{display:flex;align-items:center;gap:11px;font:750 clamp(30px,5vw,61px)/1 Arial,sans-serif;letter-spacing:-.085em}
+.qi-intro-lock svg{width:clamp(30px,4vw,52px);height:auto;animation:qi-intro-mark .26s ease-out both}
+.qi-intro-lock span{animation:qi-intro-slice .38s cubic-bezier(.16,.7,.22,1) both;display:block;padding:.08em .06em .12em 0}
+.qi-intro-skip{position:absolute;right:clamp(16px,4vw,60px);bottom:clamp(16px,4vw,48px);padding:8px 12px;background:transparent;border:1px solid #8a8e83;color:inherit;border-radius:99px;cursor:pointer;font:12px/1.4 Arial,sans-serif}.qi-intro-skip:focus-visible{outline:2px solid #f16a40;outline-offset:3px}
+@keyframes qi-intro-slice{0%{clip-path:polygon(0 25%,100% 25%,100% 37%,0 37%,0 63%,100% 63%,100% 76%,0 76%);transform:translateY(3px)}100%{clip-path:polygon(0 0,100% 0,100% 50%,0 50%,0 50%,100% 50%,100% 100%,0 100%);transform:none}}
+@keyframes qi-intro-mark{from{transform:translateX(-5px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes qi-intro-exit{from{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,-20% 100%,0 100%)}}
+@media(prefers-reduced-motion:no-preference){
+.qi4-intro-pending .qi4-hero h1>*,.qi4-intro-pending .qi4-hero .qi4-dek,.qi4-intro-pending .qi4-hero .qi4-links,.qi4-intro-pending .qi4-hero .qi4-label,.qi4-intro-pending .qi4-hero .qi4-plate{animation:none!important;visibility:hidden}
+.qi4-intro-ready .qi4-hero h1>*{animation:qi-intro-type .44s cubic-bezier(.15,.74,.3,1) both}
+.qi4-intro-ready .qi4-hero h1>:nth-child(2){animation-delay:.06s}.qi4-intro-ready .qi4-hero h1>:nth-child(3){animation-delay:.12s}
+.qi4-intro-ready .qi4-hero .qi4-dek,.qi4-intro-ready .qi4-hero .qi4-links,.qi4-intro-ready .qi4-hero .qi4-label{animation:qi-intro-caption .26s ease-out .28s both}
+}
+@keyframes qi-intro-type{from{clip-path:inset(98% 0 0);transform:translateY(.24em)}to{clip-path:inset(-12% -8% -18%);transform:none}}
+@keyframes qi-intro-caption{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.qi-intro{display:none!important}.qi-intro *{animation:none!important}}@media(prefers-reduced-motion:no-preference) and (background-clip:text){.qi-intro-lock span{color:transparent;background:linear-gradient(110deg,#e7e4d8 41%,#f16a40 47%,#fffaf0 52%,#f2efe4 58%);background-clip:text;background-size:245% 100%;animation:qi-intro-slice .38s cubic-bezier(.16,.7,.22,1) both,qi-intro-glint .43s ease-out both}}
+@keyframes qi-intro-glint{from{background-position:100% 50%}to{background-position:0 50%}}
