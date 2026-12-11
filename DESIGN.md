@@ -58,3 +58,11 @@ All six share links below resolved to reels watched through to the end. The note
 The three scroll cuts are a diagonal split, a side shear, and a jagged paper peel. Scroll past the hero, Services, and Privacy to see them. The Services filmstrip scrolls through a fixed focus frame; its three buttons also work by keyboard and touch. With reduced motion on, the buttons still change the document and the decorative transitions are static.
 
 Hallmark and Unslop are design checks, not runtime components. Hairline and Astryx are bundled libraries. The landing plate's glyph register and the opening are original visual adaptations of 23rd.dev and ReactDrops ideas; their upstream source is not bundled. 23rd.dev defines permission per item, and an applicable redistribution license was not verified for the reviewed items.
+
+## Cinematic landing and payment workspace
+
+- The logo opens in separate beats: mark, wordmark, then the diagonal sheets part to reveal live text. Use `?intro=1` to replay it. Escape, Tab, and Skip all leave the opening; reduced motion shows the page immediately.
+- The full-screen navigation stays in a native dialog. It sweeps in diagonally as the site moves the other way. Escape closes it and returns focus.
+- The Services section starts with three broad paper panels. On larger screens they layer while you scroll. The interactive document filmstrip follows as a separate illustration. Smaller screens and reduced motion use a simpler layout.
+- Three full-width cuts separate the product chapters. Their panels move, but do not cover headings, links, payments or other controls.
+- The hosted payment workspace remains separate from the landing page. See the app for the account overview, test payment desk, and labeled project receipt. Testnet balances and demo receipts are not personal payment history.

@@ -1,35 +1,37 @@
-.qi-intro{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;background:#222421;color:#f2efe4;isolation:isolate;animation:qi-intro-exit .26s cubic-bezier(.61,.03,.73,.44) .52s both}
-.qi-intro-lock{display:flex;align-items:center;gap:11px;font:750 clamp(30px,5vw,61px)/1 Arial,sans-serif;letter-spacing:-.085em}
-.qi-intro-lock svg{width:clamp(30px,4vw,52px);height:auto;animation:qi-intro-mark .26s ease-out both}
-.qi-intro-lock span{animation:qi-intro-slice .38s cubic-bezier(.16,.7,.22,1) both;display:block;padding:.08em .06em .12em 0}
-.qi-intro-skip{position:absolute;right:clamp(16px,4vw,60px);bottom:clamp(16px,4vw,48px);padding:8px 12px;background:transparent;border:1px solid #8a8e83;color:inherit;border-radius:99px;cursor:pointer;font:12px/1.4 Arial,sans-serif}.qi-intro-skip:focus-visible{outline:2px solid #f16a40;outline-offset:3px}
-@keyframes qi-intro-slice{0%{clip-path:polygon(0 25%,100% 25%,100% 37%,0 37%,0 63%,100% 63%,100% 76%,0 76%);transform:translateY(3px)}100%{clip-path:polygon(0 0,100% 0,100% 50%,0 50%,0 50%,100% 50%,100% 100%,0 100%);transform:none}}
-@keyframes qi-intro-mark{from{transform:translateX(-5px);opacity:.4}to{transform:none;opacity:1}}
-@keyframes qi-intro-exit{from{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,-20% 100%,0 100%)}}
+/* One image, three beats: a die-cut mark, a typeset name, an opening paper seam. */
+.qi-intro{--sheet:#1e231f;--cream:#f3f0e5;position:fixed;inset:0;z-index:2000;isolation:isolate;overflow:hidden;display:grid;place-items:center;color:var(--cream)}
+.qi-cinema-gate{position:absolute;inset:-1px;z-index:-1;background:var(--sheet);will-change:transform}
+.qi-cinema-gate-a{clip-path:polygon(0 0,100% 0,100% 30%,0 71%);animation:qi-gate-up .72s cubic-bezier(.68,0,.2,1) 1.94s both}
+.qi-cinema-gate-b{clip-path:polygon(0 70.8%,100% 29.8%,100% 100%,0 100%);animation:qi-gate-down .72s cubic-bezier(.68,0,.2,1) 1.94s both}
+.qi-intro-lock{--mark:clamp(63px,11vw,165px);--word:clamp(195px,50vw,760px);--gap:clamp(3px,1.3vw,18px);display:flex;align-items:center;gap:var(--gap);width:calc(var(--mark) + var(--word) + var(--gap));animation:qi-identity-exit .33s cubic-bezier(.4,0,.9,.6) 1.99s both}
+.qi-intro-lock svg{display:block;width:var(--mark);flex:none;height:auto;animation:qi-mark-stage 1.28s cubic-bezier(.24,.76,.21,1) both}
+.qi-cinema-seal{animation:qi-seal-press .26s cubic-bezier(.22,.77,.24,1) .32s both}
+.qi-cinema-mask{width:var(--word);overflow:hidden}
+.qi-cinema-mask span{display:block;width:fit-content;padding:.07em .05em .13em 0;color:var(--cream);font:800 clamp(36px,9.3vw,143px)/.99 Arial,Helvetica,sans-serif;letter-spacing:-.088em;white-space:nowrap;animation:qi-name-lift .66s cubic-bezier(.16,.76,.19,1) .74s both}
+.qi-cinema-frame,.qi-cinema-colophon{position:absolute;font:10px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#d0d0c3;animation:qi-micro-enter .34s ease .82s both}
+.qi-cinema-frame{inset:clamp(22px,4vw,64px) clamp(18px,5vw,76px) auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #596052;padding-top:12px}
+.qi-cinema-frame b{font:inherit;color:#f28e6a}.qi-cinema-colophon{bottom:clamp(28px,5vw,74px);left:clamp(18px,5vw,76px);display:flex;align-items:center;gap:10px}.qi-cinema-colophon i{width:5px;height:5px;background:#f2825c}
+.qi-intro[data-opening=true] :is(.qi-cinema-frame,.qi-cinema-colophon){visibility:hidden}
+.qi-intro .qi-intro-skip{position:absolute;right:clamp(18px,5vw,76px);bottom:clamp(20px,4vw,65px);min-height:44px;padding:0 11px;color:var(--cream);background:var(--sheet);border:1px solid #777d70;font:500 12px/1.2 Arial,sans-serif;cursor:pointer}
+.qi-intro-skip:focus-visible{outline:2px solid #f16a40;outline-offset:4px}
+@keyframes qi-mark-stage{0%{clip-path:inset(0 0 100%);transform:translateX(calc((var(--word) + var(--gap)) / 2)) scale(1.3)}36%,52%{clip-path:inset(-2%);transform:translateX(calc((var(--word) + var(--gap)) / 2)) scale(1.3)}100%{clip-path:inset(-2%);transform:none}}
+@keyframes qi-seal-press{from{opacity:0;transform:translate(-8px,-5px)}to{opacity:1;transform:none}}
+@keyframes qi-name-lift{0%{opacity:0;transform:translateY(109%) skewY(5deg)}14%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes qi-micro-enter{from{opacity:0}to{opacity:1}}
+@keyframes qi-identity-exit{to{opacity:0;transform:translateY(-14%);clip-path:inset(0 0 100%)}}
+@keyframes qi-gate-up{to{transform:translate(-4%,-75%)}}@keyframes qi-gate-down{to{transform:translate(4%,75%)}}
+@keyframes qi-intro-type{from{clip-path:inset(97% -3% 0);transform:translateY(.35em)}to{clip-path:inset(-18% -8% -20%);transform:none}}
+@keyframes qi-intro-caption{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
-.qi4-intro-pending .qi4-hero h1>*,.qi4-intro-pending .qi4-hero .qi4-dek,.qi4-intro-pending .qi4-hero .qi4-links,.qi4-intro-pending .qi4-hero .qi4-label,.qi4-intro-pending .qi4-hero .qi4-plate{animation:none!important;visibility:hidden}
-.qi4-intro-ready .qi4-hero h1>*{animation:qi-intro-type .44s cubic-bezier(.15,.74,.3,1) both}
-.qi4-intro-ready .qi4-hero h1>:nth-child(2){animation-delay:.06s}.qi4-intro-ready .qi4-hero h1>:nth-child(3){animation-delay:.12s}
-.qi4-intro-ready .qi4-hero .qi4-dek,.qi4-intro-ready .qi4-hero .qi4-links,.qi4-intro-ready .qi4-hero .qi4-label{animation:qi-intro-caption .26s ease-out .28s both}
+.qi4-intro-pending:not(:has(.qi-intro[data-opening=true])) .qi4-hero :is(h1>*,.qi4-dek,.qi4-links,.qi4-label,.qi4-plate){animation:none!important;visibility:hidden}
+.qi4:is(.qi4-intro-ready,:has(.qi-intro[data-opening=true])) .qi4-hero h1>*{animation:qi-intro-type .82s cubic-bezier(.16,.75,.19,1) both}
+.qi4:is(.qi4-intro-ready,:has(.qi-intro[data-opening=true])) .qi4-hero h1>:nth-child(2){animation-delay:.15s}
+.qi4:is(.qi4-intro-ready,:has(.qi-intro[data-opening=true])) .qi4-hero h1>:nth-child(3){animation-delay:.30s}
+.qi4:is(.qi4-intro-ready,:has(.qi-intro[data-opening=true])) .qi4-hero :is(.qi4-dek,.qi4-links,.qi4-label){animation:qi-intro-caption .55s ease-out .43s both}
 }
-@keyframes qi-intro-type{from{clip-path:inset(98% 0 0);transform:translateY(.24em)}to{clip-path:inset(-12% -8% -18%);transform:none}}
-@keyframes qi-intro-caption{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.qi-intro{display:none!important}.qi-intro *{animation:none!important}}@media(prefers-reduced-motion:no-preference) and (background-clip:text){.qi-intro-lock span{color:transparent;background:linear-gradient(110deg,#e7e4d8 41%,#f16a40 47%,#fffaf0 52%,#f2efe4 58%);background-clip:text;background-size:245% 100%;animation:qi-intro-slice .38s cubic-bezier(.16,.7,.22,1) both,qi-intro-glint .43s ease-out both}}
-@keyframes qi-intro-glint{from{background-position:100% 50%}to{background-position:0 50%}}
+@media(max-width:460px){.qi-cinema-frame,.qi-cinema-colophon{font-size:8px}.qi-cinema-colophon{max-width:56vw;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){.qi-intro{display:none!important}.qi-intro *{animation:none!important}}
 
-/* Reference-led opening: a mark, a typographic cut, then the actual page. */
-.qi-intro{background:#20221f;animation-duration:.38s;animation-delay:.86s}
-.qi-intro-lock{position:relative;display:grid;justify-items:center;gap:clamp(14px,2.8vh,28px);text-align:center;font-size:clamp(2.1rem,8vw,8rem)}
-.qi-intro-lock::before,.qi-intro-lock::after{content:"";position:absolute;inset-inline:calc(-1 * clamp(10px,3vw,40px));height:1px;background:#f2efe44a}
-.qi-intro-lock::before{top:-18%}.qi-intro-lock::after{bottom:-18%}
-.qi-intro-lock svg{width:clamp(52px,8vw,112px);animation:qi-reference-mark .32s cubic-bezier(.2,.76,.3,1) both}
-.qi-intro-lock span{animation:qi-intro-slice .44s cubic-bezier(.16,.7,.22,1) .29s both,qi-intro-glint .5s ease-out .29s both;line-height:1.05}
-@keyframes qi-reference-mark{from{clip-path:inset(100% 0 0);transform:translateY(14px)}to{clip-path:inset(0);transform:none}}
-@media(prefers-reduced-motion:no-preference){
-  .qi4-intro-ready .qi4-hero h1>*{animation-duration:.56s}
-  .qi4-intro-ready .qi4-hero h1>:nth-child(2){animation-delay:.10s}
-  .qi4-intro-ready .qi4-hero h1>:nth-child(3){animation-delay:.18s}
-}
-
-.qi-intro-lock span{animation:qi-intro-slice .44s cubic-bezier(.16,.7,.22,1) .32s both,qi-intro-glint .5s ease-out .32s both,qi-logo-appear .1s linear .32s both}
-@keyframes qi-logo-appear{from{opacity:0}to{opacity:1}}
+/* Fit the word to its own clip window, not the full viewport. */
+.qi-cinema-mask{container-type:inline-size}
+.qi-cinema-mask span{font-size:clamp(30px,8vw,126px);font-size:16.6cqi}

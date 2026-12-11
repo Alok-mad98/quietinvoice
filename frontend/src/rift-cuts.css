@@ -13,3 +13,18 @@
 .q-rift--3 .q-rift__jaw--a{clip-path:polygon(0 0,100% 0,100% 68%,68% 47%,37% 67%,0 31%);transform:translate(calc(-6% * var(--rift-p)),calc(-84% * var(--rift-p)))}
 .q-rift--3 .q-rift__jaw--b{clip-path:polygon(0 30%,37% 66%,68% 46%,100% 67%,100% 100%,0 100%);transform:translate(calc(6% * var(--rift-p)),calc(84% * var(--rift-p)))}
 @media(prefers-reduced-motion:reduce){.q-rift__jaw{display:none}}
+/* Full-bleed terrain changes between chapters. Text and controls never clip. */
+.q-rift{block-size:clamp(118px,26svh,300px);background:#252723;color:#f2efe4;--jaw:#edeade}
+.q-rift__jaw{box-shadow:0 0 0 1px #2b2d25}
+.q-rift::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#f2efe426 0 1px,transparent 1px 23px);mask-image:radial-gradient(ellipse,#000 5%,transparent 70%)}
+.q-rift__register{grid-template-columns:1fr auto 1fr;display:grid;align-items:center;font-size:10px}
+.q-rift__register span:last-child{text-align:right}
+.q-rift__register b{font:750 clamp(30px,11vw,156px)/.88 Arial,sans-serif;letter-spacing:-.08em;color:inherit}
+.q-rift--1 .q-rift__jaw--a{clip-path:polygon(0 0,100% 0,100% 18%,0 83%);transform:translate(calc(-18% * var(--rift-p)),calc(-107% * var(--rift-p)))}
+.q-rift--1 .q-rift__jaw--b{clip-path:polygon(0 82%,100% 17%,100% 100%,0 100%);transform:translate(calc(18% * var(--rift-p)),calc(107% * var(--rift-p)))}
+.q-rift--2{background:#dbd9cb;color:#222421;--jaw:#dedccf}
+.q-rift--2 .q-rift__jaw--a{clip-path:polygon(0 0,76% 0,39% 100%,0 100%);transform:translateX(calc(-78% * var(--rift-p)))}
+.q-rift--2 .q-rift__jaw--b{background:#222421;clip-path:polygon(75.8% 0,100% 0,100% 100%,38.7% 100%);transform:translateX(calc(78% * var(--rift-p)))}
+.q-rift--3{background:#d7d4c5;color:#252723;--jaw:#222421}
+.q-rift--3 .q-rift__jaw--b{background:#f1eee4}
+@media(max-width:580px){.q-rift__register{font-size:8px}.q-rift{block-size:clamp(80px,17svh,170px)}}
