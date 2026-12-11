@@ -26,8 +26,8 @@ Do not record any wallet seed, private review key, real customer data, or privat
 ## Entry checklist
 
 - [x] Confirmed a new 0.01 tUSD8 transfer on Aevum. Explorer: https://explorer-test.qday.info/tx/0xebaaeb882855afb0c7b9786b6ec43eedd4862119ddc84dbd8d9448058f5684ad
-- [ ] Publish the reviewed source in a public GitHub repository. Never include wallet files, credentials, or development caches.
-- [ ] Link the running app or provide the runnable Docker package and commands.
+- [x] Reviewed source: https://github.com/Alok-mad98/quietinvoice
+- [x] Running demo: https://quietinvoice-qday.pages.dev/
 - [ ] Add the public repository link and the test proof to the entry.
 - [ ] Submit in the Invoice Payments track at https://dorahacks.io/hackathon/qday/build by December 11, 2026 at 13:30 IST.
 - [ ] If selected, attend live Demo Day on December 15 at 11:30 IST.

@@ -10,7 +10,7 @@ async function limited(body,max){
  let buf=new Uint8Array(n),i=0;for(const v of a){buf.set(v,i);i+=v.length}return JSON.parse(new TextDecoder().decode(buf));
 }
 async function rpc(method,params){
- const r=await fetch(RPC,{method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(7500)});
+ const ac=new AbortController();const timeout=setTimeout(()=>ac.abort(),7500);let r;try{r=await fetch(RPC,{method:'POST',redirect:'manual',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:ac.signal})}catch(e){throw Error(e?.name==='AbortError'?'timeout':'fetch_failed')}finally{clearTimeout(timeout)};
  if(!r.ok)throw Error('upstream_http_'+r.status);const x=await limited(r.body,1048576);
  if(x.jsonrpc!=='2.0'||x.id!==1||'error'in x||!('result'in x))throw Error('rpc');return x.result
 }
@@ -36,5 +36,5 @@ export default {async fetch(req,env){
   stage='canonical_block';const raw=await rpc('eth_getBlockByNumber',[receipt.blockNumber,false]);if(raw)block={number:raw.number,hash:raw.hash}
  }
  stage='rust_verification';const answer=rust({expected,chain,receipt,block});return json(answer,codes[answer.status]||503)
- }catch(e){const msg=String(e?.message||'');const reason=/^upstream_http_\d{3}$/.test(msg)?msg:(['size','rpc','too large','classification'].includes(msg)?msg:'transport_or_runtime');return unavailable(stage,reason)}
+ }catch(e){const msg=String(e?.message||'');const reason=/^upstream_http_\d{3}$/.test(msg)?msg:(['size','rpc','too large','classification','fetch_failed','timeout'].includes(msg)?msg:'transport_or_runtime');return unavailable(stage,reason)}
 }};

@@ -102,3 +102,13 @@ The checks distinguish the wrong chain, wrong amount, pending transactions and u
 | [`web/`](web/) | Original lightweight desk and vendored browser crypto |
 
 Built for the **Invoice Payments** track of the [QDay Aevum Builder Challenge](https://qday.io/builder-challenge). See the [pitch and demo notes](SUBMISSION.md), [product plan](PLAN.md), and [design references](DESIGN.md). Original code is released under the [MIT License](LICENSE). Third-party components retain their respective [licenses](NOTICE).
+
+## Hosted verification
+
+The [Cloudflare Pages demo](https://quietinvoice-qday.pages.dev/) runs the Rust verifier as WebAssembly. It independently checked the real transaction for 10,000 raw units and rejected 10,001. A verification agent can reproduce the check:
+
+```sh
+node scripts/agent-verify.mjs --cloud --example
+```
+
+The public site uses external test wallets and the no-funds example. It does not advertise hosted Privy or Google sign-in.
