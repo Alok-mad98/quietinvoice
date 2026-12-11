@@ -16,3 +16,20 @@
 @keyframes qi-intro-caption{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.qi-intro{display:none!important}.qi-intro *{animation:none!important}}@media(prefers-reduced-motion:no-preference) and (background-clip:text){.qi-intro-lock span{color:transparent;background:linear-gradient(110deg,#e7e4d8 41%,#f16a40 47%,#fffaf0 52%,#f2efe4 58%);background-clip:text;background-size:245% 100%;animation:qi-intro-slice .38s cubic-bezier(.16,.7,.22,1) both,qi-intro-glint .43s ease-out both}}
 @keyframes qi-intro-glint{from{background-position:100% 50%}to{background-position:0 50%}}
+
+/* Reference-led opening: a mark, a typographic cut, then the actual page. */
+.qi-intro{background:#20221f;animation-duration:.38s;animation-delay:.86s}
+.qi-intro-lock{position:relative;display:grid;justify-items:center;gap:clamp(14px,2.8vh,28px);text-align:center;font-size:clamp(2.1rem,8vw,8rem)}
+.qi-intro-lock::before,.qi-intro-lock::after{content:"";position:absolute;inset-inline:calc(-1 * clamp(10px,3vw,40px));height:1px;background:#f2efe44a}
+.qi-intro-lock::before{top:-18%}.qi-intro-lock::after{bottom:-18%}
+.qi-intro-lock svg{width:clamp(52px,8vw,112px);animation:qi-reference-mark .32s cubic-bezier(.2,.76,.3,1) both}
+.qi-intro-lock span{animation:qi-intro-slice .44s cubic-bezier(.16,.7,.22,1) .29s both,qi-intro-glint .5s ease-out .29s both;line-height:1.05}
+@keyframes qi-reference-mark{from{clip-path:inset(100% 0 0);transform:translateY(14px)}to{clip-path:inset(0);transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .qi4-intro-ready .qi4-hero h1>*{animation-duration:.56s}
+  .qi4-intro-ready .qi4-hero h1>:nth-child(2){animation-delay:.10s}
+  .qi4-intro-ready .qi4-hero h1>:nth-child(3){animation-delay:.18s}
+}
+
+.qi-intro-lock span{animation:qi-intro-slice .44s cubic-bezier(.16,.7,.22,1) .32s both,qi-intro-glint .5s ease-out .32s both,qi-logo-appear .1s linear .32s both}
+@keyframes qi-logo-appear{from{opacity:0}to{opacity:1}}

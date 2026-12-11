@@ -33,3 +33,14 @@ html:has(.qi4){scrollbar-gutter:stable}
 .qi4 .qi4-service-text p{max-width:43ch;margin:9px 0 0;font-size:16px}
 @media(max-width:760px){.qi4 .qi4-rows article,.qi4 .qi4-rows article:nth-child(n){max-width:100%;margin-left:0;grid-template-columns:1fr;gap:12px;padding:22px}.qi4-folio{font-size:58px}}
 @media(forced-colors:active){.qi4-folio{color:CanvasText;-webkit-text-stroke:0}}
+/* A small typeset register, not a texture behind payment text. */
+.qi4-glyphs{position:absolute;inset:auto auto 9% 5%;color:#ebeddf;font:clamp(8px,1vw,14px)/1.68 ui-monospace,monospace;letter-spacing:.28em;white-space:pre;opacity:.48;pointer-events:none;mask-image:linear-gradient(120deg,#000,transparent 100%)}
+.qi4 .qi4-rows{gap:clamp(13px,1.5vw,25px)}
+.qi4 .qi4-rows article{min-height:clamp(150px,15vw,230px);border-top:1px solid #929487}
+.qi4-service-text{position:relative}
+.qi4-service-text small{display:block;margin-bottom:clamp(14px,2vw,30px);color:#474941;text-transform:uppercase}
+.qi4-service-text p{margin-top:9px;max-width:50ch}
+@media(max-width:760px){.qi4 .qi4-rows article{grid-template-columns:minmax(48px,16%) minmax(0,1fr);gap:15px;min-height:0}.qi4 .qi4-rows article:nth-child(2){width:calc(100% - 10px);margin-left:10px}.qi4 .qi4-rows article:nth-child(3){width:calc(100% - 20px);margin-left:20px}.qi4-folio{font-size:clamp(37px,9vw,58px)}.qi4-service-text small{margin-bottom:8px}.qi4-glyphs{inset-inline-start:6%}}
+.qi4 .qi4-plate figcaption{right:14%}
+@media(max-width:760px){.qi4 .qi4-plate figcaption{right:5%}.qi4 .qi4-front strong{font-size:clamp(28px,8vw,44px)}}
+@media(max-width:420px){.qi4 .qi4-imprint>span{display:none}.qi4 .qi4-head>div{gap:9px}.qi4 .qi4-imprint{font-size:17px;letter-spacing:-1px}.qi4 .qi4-imprint img{width:25px;height:25px}.qi4 .qi4-head :is(.qi4-login,button){white-space:nowrap;font-size:12px}.qi4 .qi4-head button{min-height:44px;padding-inline:9px}.qi4-head i{margin-left:5px}.qi4 .qi4-head{gap:6px}}

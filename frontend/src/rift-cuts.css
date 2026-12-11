@@ -1,0 +1,15 @@
+/* Each seam lives only inside a decorative full-bleed gutter. */
+.q-rift{--rift-p:1;--jaw:#e8e5da;position:relative;isolation:isolate;overflow:hidden;pointer-events:none;block-size:clamp(48px,7vw,100px);background:#252724;color:#f2efe4;contain:paint}
+.q-rift__register{position:absolute;inset:0 5%;z-index:0;display:flex;align-items:center;justify-content:space-between;font:9px/1 ui-monospace,monospace;letter-spacing:.12em}
+.q-rift__register b{font-size:clamp(12px,1.2vw,18px);letter-spacing:.24em}
+.q-rift__register span:first-child::before{content:'';display:inline-block;margin-right:.7em;background:#f16a40;width:.6em;height:.6em}
+.q-rift__jaw{position:absolute;z-index:1;inset:-1px;background:var(--jaw)}
+.q-rift--1 .q-rift__jaw--a{clip-path:polygon(0 0,100% 0,100% 24%,0 78%);transform:translateY(calc(-84% * var(--rift-p)))}
+.q-rift--1 .q-rift__jaw--b{clip-path:polygon(0 77%,100% 23%,100% 100%,0 100%);transform:translateY(calc(84% * var(--rift-p)))}
+.q-rift--2{--jaw:#262824;background:#deddd1;color:#252724}
+.q-rift--2 .q-rift__jaw--a{clip-path:polygon(0 0,61% 0,42% 100%,0 100%);transform:translateX(calc(-65% * var(--rift-p)))}
+.q-rift--2 .q-rift__jaw--b{clip-path:polygon(60.8% 0,100% 0,100% 100%,41.8% 100%);transform:translateX(calc(65% * var(--rift-p)))}
+.q-rift--3{--jaw:#e3e0d5}
+.q-rift--3 .q-rift__jaw--a{clip-path:polygon(0 0,100% 0,100% 68%,68% 47%,37% 67%,0 31%);transform:translate(calc(-6% * var(--rift-p)),calc(-84% * var(--rift-p)))}
+.q-rift--3 .q-rift__jaw--b{clip-path:polygon(0 30%,37% 66%,68% 46%,100% 67%,100% 100%,0 100%);transform:translate(calc(6% * var(--rift-p)),calc(84% * var(--rift-p)))}
+@media(prefers-reduced-motion:reduce){.q-rift__jaw{display:none}}

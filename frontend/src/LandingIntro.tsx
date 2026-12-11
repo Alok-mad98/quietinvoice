@@ -9,7 +9,7 @@ export default function LandingIntro({onFinish}:{onFinish:()=>void}){
  useEffect(()=>{
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)')
   if(reduce.matches){finish();return}
-  const id=window.setTimeout(finish,840)
+  const id=window.setTimeout(finish,1310)
   const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'||e.key==='Tab')finish()}
   const onMotion=()=>{if(reduce.matches)finish()}
   window.addEventListener('keydown',onKey,true);reduce.addEventListener('change',onMotion)

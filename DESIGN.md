@@ -42,3 +42,19 @@ The menu pairs original receipt art with named links. The Services page also use
 ### Filmstrip refinement
 
 The original Services figure uses a straight vertical strip with fixed registration marks, one crisp center card, and quieter neighbors. The strip rises once as it enters view and is static with reduced motion. A pale ruled sheet and small framed imprint bring in the paper and typographic references without changing how people read payment fields.
+## Six-link reference check
+
+All six share links below resolved to reels watched through to the end. The notes describe the original QuietInvoice adaptation, not a copy of anyone’s footage, code, or typography.
+
+| Reel | What to check in QuietInvoice |
+| --- | --- |
+| [Opening](https://www.instagram.com/reel/DggL9gwqxbW/) | Replay with `?intro=1`. The folded mark appears first, the logotype slices into view, and then the heavy hero type lifts line by line. |
+| [Astryx and paper grids](https://www.instagram.com/reel/DgkWfsxOCfk/) | Look for the graph-paper plate and the active menu label. Astryx Divider and theme are package integrations. |
+| [Vooban services](https://www.instagram.com/reel/DgdzEbsIdqC/) | Issue, Settle, and Verify use broad staggered pale panels, outlined numerals and short descriptions. |
+| [Diagonal menu](https://www.instagram.com/reel/DgbTe9aIbU8/) | The window moves down-left and the full-screen menu enters from the upper right. A narrow art strip stays on the left. Open and close reverse the same paths. |
+| [60/30/10 palette](https://www.instagram.com/reel/DgA1lE8xWcG/) | Bone is dominant, ink supports it, and vermilion marks selected details. These are visual roles, not pixel quotas. |
+| [Framed microtypography](https://www.instagram.com/reel/Dga6zh3T535/) | Inspect the tiny case numbers, borders and scaled labels on the document plate and filmstrip. Main text remains legible. |
+
+The three scroll cuts are a diagonal split, a side shear, and a jagged paper peel. Scroll past the hero, Services, and Privacy to see them. The Services filmstrip scrolls through a fixed focus frame; its three buttons also work by keyboard and touch. With reduced motion on, the buttons still change the document and the decorative transitions are static.
+
+Hallmark and Unslop are design checks, not runtime components. Hairline and Astryx are bundled libraries. The landing plate's glyph register and the opening are original visual adaptations of 23rd.dev and ReactDrops ideas; their upstream source is not bundled. 23rd.dev defines permission per item, and an applicable redistribution license was not verified for the reviewed items.
