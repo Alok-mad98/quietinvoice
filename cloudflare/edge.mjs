@@ -9,10 +9,24 @@ async function limited(body,max){
  for(;;){const {value,done}=await r.read();if(done)break;n+=value.byteLength;if(n>max){await r.cancel();throw Error('too large')}a.push(value)}
  let buf=new Uint8Array(n),i=0;for(const v of a){buf.set(v,i);i+=v.length}return JSON.parse(new TextDecoder().decode(buf));
 }
-async function rpc(method,params){
- const ac=new AbortController();const timeout=setTimeout(()=>ac.abort(),7500);let r;try{r=await fetch(RPC,{method:'POST',redirect:'manual',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:ac.signal})}catch(e){throw Error(e?.name==='AbortError'?'timeout':'fetch_failed')}finally{clearTimeout(timeout)};
- if(!r.ok)throw Error('upstream_http_'+r.status);const x=await limited(r.body,1048576);
- if(x.jsonrpc!=='2.0'||x.id!==1||'error'in x||!('result'in x))throw Error('rpc');return x.result
+function makeRpc(){
+ const deadline=Date.now()+14500;let retryLeft=true;
+ return async function rpc(method,params){
+  for(;;){
+   const remaining=deadline-Date.now();if(remaining<=0)throw Error('timeout');
+   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),Math.min(4500,remaining));
+   try{
+    let r;try{r=await fetch(RPC,{method:'POST',redirect:'manual',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:ac.signal})}catch{throw Error(ac.signal.aborted?'timeout':'fetch_failed')}
+    if(!r.ok)throw Error('upstream_http_'+r.status);
+    const x=await limited(r.body,1048576);
+    if(x.jsonrpc!=='2.0'||x.id!==1||'error'in x||!('result'in x))throw Error('rpc');return x.result
+   }catch(err){
+    const reason=ac.signal.aborted?'timeout':err.message;
+    if(!retryLeft||!['timeout','fetch_failed'].includes(reason)||deadline-Date.now()<500)throw Error(reason);
+    retryLeft=false
+   }finally{clearTimeout(timer)}
+  }
+ }
 }
 function rust(obj){
  const inst=new WebAssembly.Instance(compiled,{}),e=inst.exports, data=new TextEncoder().encode(JSON.stringify(obj));
@@ -33,7 +47,7 @@ export default {async fetch(req,env){
  if(req.method!=='POST')return json({error:'Use POST'},405);
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')||'')||(req.headers.get('origin')&&req.headers.get('origin')!==u.origin))return invalid();
  let expected;try{expected=await limited(req.body,2048)}catch{return invalid()}
- let stage='input';try{const pre=rust({stage:'input',expected});if(pre.status!=='accepted')return invalid();
+ const rpc=makeRpc();let stage='input';try{const pre=rust({stage:'input',expected});if(pre.status!=='accepted')return invalid();
  stage='chain';const chain=await rpc('eth_chainId',[]);if(chain!=='0xabe5')return unavailable(stage,'chain_mismatch');
  stage='receipt';const receipt=await rpc('eth_getTransactionReceipt',[expected.txHash]);
  let block=null;if(receipt&&/^0x[0-9a-f]+$/i.test(receipt.blockNumber||'')&&/^0x[0-9a-f]{64}$/i.test(receipt.blockHash||'')){

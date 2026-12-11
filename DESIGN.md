@@ -39,3 +39,6 @@ Instagram restricted access to the sixth reel, so this pass does not claim to us
 The opening shows the QuietInvoice mark and sliced wordmark before the bold headline lifts into place. A short diagonal transition leads into the landing page. Reduced-motion visitors get the static view. Add `?intro=1` to replay the opening without losing the static option.
 
 The menu pairs original receipt art with named links. The Services page also uses an original narrow document stack with quiet labels, based on the composition visible in the [Selected Work reference](https://www.instagram.com/p/DgxlZJhoz0e/). The frames and code from the source are not copied. The app and wallet setup are unchanged.
+### Filmstrip refinement
+
+The original Services figure uses a straight vertical strip with fixed registration marks, one crisp center card, and quieter neighbors. The strip rises once as it enters view and is static with reduced motion. A pale ruled sheet and small framed imprint bring in the paper and typographic references without changing how people read payment fields.
