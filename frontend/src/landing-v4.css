@@ -12,3 +12,24 @@ html:has(.qi4){scrollbar-gutter:stable}
 @keyframes qi4travel-in{from{transform:translate3d(85vw,-90vh,0);clip-path:polygon(0 0,100% 0,100% 100%,20% 72%)}to{transform:translate3d(0,0,0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
 @keyframes qi4travel-out{from{transform:translate3d(0,0,0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{transform:translate3d(85vw,-90vh,0);clip-path:polygon(0 0,100% 0,100% 100%,20% 72%)}}
 @media(prefers-reduced-motion:reduce){.qi4[data-menu]>.qi4-head,.qi4[data-menu]>main,.qi4[data-menu] dialog{animation:none!important;transform:none!important;transition:none!important}}
+/* Colour hierarchy: paper field, ink structure, one high-chroma action. */
+.qi4 .qi4-links a:first-child{background:var(--hot);color:var(--ink);border:1px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.qi4 .qi4-links a:first-child:hover{box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.qi4 .qi4-index{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.qi4 .qi4-index b{color:#c6c7b9}
+.qi4 .qi4-back{background:#c5c5b6;background-image:linear-gradient(#62645636 1px,transparent 1px),linear-gradient(90deg,#62645636 1px,transparent 1px);background-size:11px 11px}
+.qi4 .qi4-back>b{background:#dddccf;align-self:flex-start;padding:2px 4px 2px 8px;border-left:2px solid #ac4127}
+.qi4 .qi4-stamp{color:#9d3f2c}
+.qi4-wordmark{font-weight:inherit}
+@media(prefers-reduced-motion:no-preference){.qi4-head .qi4-wordmark{animation:qi4-type-slits .42s cubic-bezier(.21,.7,.3,1) both}}
+@keyframes qi4-type-slits{0%{clip-path:polygon(0 19%,100% 19%,100% 36%,0 36%,0 65%,100% 65%,100% 80%,0 80%)}100%{clip-path:polygon(0 0,100% 0,100% 51%,0 51%,0 50%,100% 50%,100% 100%,0 100%)}}
+.qi4-rows{display:grid;gap:12px}
+.qi4 .qi4-rows article{max-width:93%;width:100%;display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,2fr);align-items:center;gap:5vw;padding:clamp(22px,3.7vw,56px);background:#e4e3d7;border:1px solid #aeafa1}
+.qi4 .qi4-rows article:nth-child(2){margin-left:3.5%;background:#dbdcce}
+.qi4 .qi4-rows article:nth-child(3){margin-left:7%;background:#e9e8dd}
+.qi4-folio{font:300 clamp(64px,8.5vw,148px)/.95 Arial,sans-serif;letter-spacing:-.085em;color:#53594e}
+@supports(-webkit-text-stroke:1px black){.qi4-folio{color:transparent;-webkit-text-stroke:1.6px #53594e}}
+.qi4-service-text small{display:block;color:#454a3e;margin-bottom:7px}
+.qi4 .qi4-service-text p{max-width:43ch;margin:9px 0 0;font-size:16px}
+@media(max-width:760px){.qi4 .qi4-rows article,.qi4 .qi4-rows article:nth-child(n){max-width:100%;margin-left:0;grid-template-columns:1fr;gap:12px;padding:22px}.qi4-folio{font-size:58px}}
+@media(forced-colors:active){.qi4-folio{color:CanvasText;-webkit-text-stroke:0}}

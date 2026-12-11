@@ -21,3 +21,15 @@ The demo wallet signs only the Aevum test transfer. It is not installed in the w
 
 Four share links resolved and were played to the end in the public Instagram player at normal speed. The third share link remained unavailable. Monid did not return a video.
 The full-screen menu uses opposing diagonal movement: the page moves down-left as the menu enters from the upper right. Closing reverses that movement. Reduced-motion mode shows and closes the same menu without translation.
+
+## December 11 reference pass
+
+| Reference | Applied to QuietInvoice |
+| --- | --- |
+| [Masked wordmark examples](https://www.instagram.com/reel/DggL9gwqxbW/) | A brief horizontal slice reveals the brand lettering. The login button stays visible and usable. |
+| [Design tools on a paper grid](https://www.instagram.com/reel/DgkWfsxOCfk/) | Graph-paper micrographics and a small registration mark, not a copy of the showcased sites. |
+| [Services section studies](https://www.instagram.com/reel/DgdzEbsIdqC/) | The Vooban example informs the pale offset service panels, large thin numbers and short descriptions. |
+| [Navigation approaches](https://www.instagram.com/reel/DgbTe9aIbU8/) | The existing full-screen menu and landing content move in opposite diagonal directions. |
+| [60/30/10 palettes](https://www.instagram.com/reel/DgA1lE8xWcG/) | Bone and ink carry the large surfaces. Vermilion leads to the primary Log in action. |
+
+Instagram restricted access to the sixth reel, so this pass does not claim to use it. Actual component dependencies remain Astryx and Hairline. Hallmark and Unslop guide review. The [23rd.dev terms](https://www.23rd.dev/terms) defer to each item's license, and we did not find a redistribution license for the checked registry items. Our related motion effects are original. The signed-in app and its parallax are unchanged.
