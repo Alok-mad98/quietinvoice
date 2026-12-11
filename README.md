@@ -1,0 +1,104 @@
+<p align="center"><img src="frontend/public/brand/mark.svg" alt="QuietInvoice folded-paper mark" width="68"></p>
+
+# QuietInvoice
+
+**Prove the payment. Keep the work order private.**
+
+A contractor sends a bill. Finance needs to prove it was paid. The public does not need the contractor's name or a description of the work. QuietInvoice separates those records: Aevum settles the test payment, and the browser seals the invoice for a named reviewer.
+
+[**Inspect the real payment ↗**](https://explorer-test.qday.info/tx/0xebaaeb882855afb0c7b9786b6ec43eedd4862119ddc84dbd8d9448058f5684ad) · [Run the app](#run-the-app) · [Check a receipt as an agent](#for-agents) · [Privacy boundary](#what-is-private)
+
+![QuietInvoice desktop interface, with the folded-paper courier Pip and access to the payment desk](frontend/landing-preview.png)
+
+[**Open the Cloudflare demo**](https://quietinvoice-qday.pages.dev/)
+
+## One payment you can check
+
+| Fact | Project evidence |
+| --- | --- |
+| Network | QDay Aevum Testnet, chain **44005** |
+| Transfer | **0.01 tUSD8**, or 10,000 raw units at six decimals |
+| Block | **5,382,228** |
+| Independent check | The Rust verifier matched the successful ERC-20 transfer against the expected token, sender, recipient, and amount. |
+| Private receipt check | A fictional invoice was sealed for one reviewer. Their key opened it. A different key failed. |
+
+The project used a local test signer for this payment. It was **not** a test of Google login or a browser-wallet signature. The [proof record](evidence/public-proof.json) and [verification guide](evidence/README.md) refer to this transaction, not an unrelated sample. This is a prototype, not a payment service for real funds.
+
+![The 3D QuietInvoice receipt shows the public tUSD8 payment and flips to explain private work-order fields](frontend/receipt-preview.png)
+
+## Try both sides of the receipt
+
+1. Open the **payment desk**. Choose **Run no-funds example**. You do not need an account or a wallet for this step.
+2. Choose **Review here**, then **Open private details**. Try an unrelated key. The payment fields stay visible, but the other key cannot open the invoice.
+3. To make a new test payment, obtain a reviewer's public key through a trusted channel. Enter fictional details. Check the recipient and amount at the wallet prompt before approving.
+4. Check the transfer in the explorer. Give the sealed receipt to the reviewer through a trusted channel. The reviewer keeps their private key.
+
+## What is private?
+
+| Public or observable | Kept out of the transaction |
+| --- | --- |
+| Sending and receiving addresses, token, amount, time, transaction hash and block | Work order, contractor label and invoice notes |
+| The RPC and verifier receive the public payment fields they must check. | The browser encrypts the details before export. The Rust verifier does not need the plaintext or reviewer key. |
+
+The browser uses **ML-KEM-768** to establish a shared secret, **HKDF-SHA-256** to derive an encryption key, and **AES-256-GCM** to seal the details. ML-KEM is standardized in [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final). This is a **post-quantum protection for invoice details**, not a claim that the wallet, chain, browser, or whole product is quantum-proof.
+
+Anyone with a review public key can create an envelope for that reviewer. A successful decryption is not a payer signature. A verified transaction does not prove that work occurred, that an invoice is unique, or that a payer is anonymous. The prototype has not had an external security audit. [Architecture and trust boundaries →](ARCHITECTURE.md)
+
+## For agents
+
+A person approves the payment. An accounts-payable agent can check the public receipt without a wallet or a reviewer key. Start the local Rust service, then run:
+
+```sh
+node scripts/agent-verify.mjs --example
+node scripts/agent-verify.mjs path/to/exported-receipt.json
+```
+
+The checker accepts an exported receipt or its public payment object. It sends only public fields to the local verifier, prints JSON, and exits successfully only for a verified match. It does not decrypt the invoice, sign a transaction, or pay anyone. A verification result is not a payment instruction.
+
+## Run the app
+
+**From source:** use Node.js 24, npm, and a recent Rust toolchain (the project was built with Rust 1.96). From the repository root:
+
+```sh
+cd frontend
+npm ci
+npm run build
+cd ..
+cargo run --locked
+```
+
+Open **http://127.0.0.1:8789**. Rust serves the React, TypeScript and Vite build. The original desk is available at `/legacy/`. Use localhost or HTTPS for browser cryptography.
+
+**Docker alternative:**
+
+```sh
+docker build -t quietinvoice .
+docker run --rm -p 127.0.0.1:8789:8789 quietinvoice
+```
+
+**Windows package:** extract the runnable archive and open `Run-QuietInvoice.cmd`. A fresh account or paid API key is not necessary for the no-funds demo. For a real test transfer, use an EVM wallet with tQDAY and tUSD8 from the [official faucet](https://faucet.qday.info/). Do not use mainnet assets.
+
+**Optional sign-in:** the existing Privy configuration allows wallet login; Google OAuth was disabled when checked. Do not claim that Google sign-in works until it is enabled and tested for the intended origin. The browser-wallet path does not require Privy. [Privy setup and limits →](evidence/privy-setup.md)
+
+## Tests
+
+```sh
+cargo test --locked
+node --test tests/crypto.test.mjs
+node --test tests/agent-verify.test.mjs
+```
+
+The checks distinguish the wrong chain, wrong amount, pending transactions and unavailable RPCs from a verified transfer. Crypto tests cover correct keys, unrelated keys, modified envelopes, and input limits.
+
+## Project map
+
+| Path | Responsibility |
+| --- | --- |
+| [`frontend/`](frontend/) | React + TypeScript user interface, branded assets and client-side encryption |
+| [`src/`](src/) | Rust HTTP service and Aevum receipt checks |
+| [`scripts/`](scripts/) | Public receipt verification for agents and developers |
+| [`evidence/`](evidence/) | Real Aevum proof and reproducible verification steps |
+| [`tests/`](tests/) | Crypto, agent and browser checks |
+| [`web/`](web/) | Original lightweight desk and vendored browser crypto |
+
+Built for the **Invoice Payments** track of the [QDay Aevum Builder Challenge](https://qday.io/builder-challenge). See the [pitch and demo notes](SUBMISSION.md), [product plan](PLAN.md), and [design references](DESIGN.md). Original code is released under the [MIT License](LICENSE). Third-party components retain their respective [licenses](NOTICE).

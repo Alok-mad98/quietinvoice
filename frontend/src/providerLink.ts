@@ -1,0 +1,1 @@
+type Provider = {request(args:{method:string; params?:unknown[]}):Promise<unknown>};let read: (()=>Promise<Provider>)|null=null;export function useProviderSource(cb:()=>Promise<Provider>){read=cb}export function getPaymentProvider(){if(!read)throw Error('Wallet connection is not ready.');return read()}

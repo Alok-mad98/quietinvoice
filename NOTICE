@@ -1,0 +1,29 @@
+QuietInvoice original project code is licensed under MIT. See LICENSE.
+
+Rust direct dependencies from Cargo.lock:
+- axum 0.8.9: MIT
+- tokio 1.54.1: MIT
+- reqwest 0.12.28: MIT OR Apache-2.0
+- serde 1.0.230: MIT OR Apache-2.0
+- serde_json 1.0.157: MIT OR Apache-2.0
+- tower-http 0.6.11: MIT
+
+Cargo.lock records transitively resolved versions. The Rust sources in this
+repository do not vendor crate source. Use cargo metadata --locked for package
+and license metadata. Browser crypto uses bundled Noble modules. See
+web/vendor/NOTICE.txt and the original license files alongside the bundle.
+crypto-build/package-lock.json records the bundler and dependency versions.
+
+React front-end dependencies (resolved versions):
+- @astryxdesign/core and @astryxdesign/theme-neutral 0.7.22: MIT
+- @lucasmarkes/hairline 0.5.1: MIT
+- @privy-io/react-auth 3.53.1: Apache-2.0
+- @stripe/stripe-js 1.54.2: MIT (SDK peer, no payment integration)
+- @stylexjs/stylex 0.19.2: MIT
+- react and react-dom 19.3.1: MIT
+- viem 2.58.12: MIT
+
+See frontend/package-lock.json for transitive and development versions.
+Hallmark, Unslop, 23rd.dev, and the Vooban site were design references.
+No external animation code was copied from those references.
+The original 3D receipt uses Three.js 0.187.0 (MIT). ThreeUI was a design reference; no component code or assets were copied.

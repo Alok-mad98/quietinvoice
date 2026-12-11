@@ -1,0 +1,15 @@
+/target/
+node_modules/
+dist/
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*.zip
+*.log
+.DS_Store
+/evidence/authorized-aevum-demo-intent.json
+/evidence/aevum-payment.json
+/evidence/rust-verification.json
+/evidence/project-receipt.sealed.json

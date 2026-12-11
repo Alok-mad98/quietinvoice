@@ -1,0 +1,8 @@
+QuietInvoice browser encryption dependencies
+
+ml-kem768.js is a local browser bundle built from:
+- @noble/post-quantum 0.5.4 (https://github.com/paulmillr/noble-post-quantum)
+- @noble/hashes 2.0.1 (https://github.com/paulmillr/noble-hashes)
+The pinned dependency graph also installs @noble/curves 2.0.1. All three upstream MIT licenses are included here. See ../crypto.js for the original project integration and ../../crypto-build/ for the npm lock and rebuild entry. WebCrypto supplies HKDF-SHA256 and AES-256-GCM.
+Bundle SHA-256: ddcd34fc48b2cdbccca637402c125f2cad2dec5354d60eb1aa4a87ae7826c751
+No independent review or certification of the QuietInvoice application is claimed.

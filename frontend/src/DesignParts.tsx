@@ -1,0 +1,3 @@
+import {Exploded} from '@lucasmarkes/hairline/react';import {Divider} from '@astryxdesign/core/Divider';import '@astryxdesign/core/astryx.css';import '@astryxdesign/theme-neutral/theme.css';
+export function EvidenceFigure(){return <figure className="evidence-art"><Exploded theme="light" intensity={.25} play={false} aria-label="Move over four drawn plates to separate the layers of the receipt."/ ><figcaption>PLATE 02 / DISCLOSURE LAYERS</figcaption></figure>}
+export function SectionDivider(){return <div className="astryx-rule" data-astryx-theme="neutral"><Divider/></div>}

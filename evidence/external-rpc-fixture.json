@@ -1,0 +1,13 @@
+{
+  "type": "external-public-transfer-integration-fixture",
+  "isQuietInvoicePayment": false,
+  "description": "This pre-existing public transfer tests the read-only Rust verifier. QuietInvoice did not submit it. It is not evidence that QuietInvoice made an end-to-end payment.",
+  "chainId": 44005,
+  "blockNumber": 5380395,
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "txHash": "0x1ba35d04f47c1a0f7b9e4a81e8a67a2ad6a07172b429ba790b3fad0e8ddecb2e",
+  "sender": "0x10f844b5ffe23414b052f941778af508d9a1873f",
+  "recipient": "0xb6e71c3216bb0eb7213f47d792422824a46395c6",
+  "amountRaw": "5000000",
+  "explorer": "https://explorer-test.qday.info/tx/0x1ba35d04f47c1a0f7b9e4a81e8a67a2ad6a07172b429ba790b3fad0e8ddecb2e"
+}

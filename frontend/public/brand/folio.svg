@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" role="img" aria-labelledby="title desc"><title id="title">Pip, the QuietInvoice paper courier</title><desc id="desc">An origami courier runs with a sealed red invoice. Fold lines and registration marks resemble a printed field manual.</desc>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(20)"><path d="M1 0v6" stroke="#242522" stroke-width=".8"/></pattern></defs>
+<g fill="none" stroke="#242522" stroke-width="1" opacity=".45">
+<path d="M26 44v-9h9m390 0h9v9M26 291v9h9m390 0h9v-9M52 269h61m-38 7h22m258-18h43m-29 6h12"/>
+<path stroke-dasharray="3 7" d="M52 80h75m245 155h37M65 290h334"/>
+<circle cx="398" cy="78" r="6"/><path d="M388 78h20m-10-10v20"/>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+<!-- A thin registration shadow grounds the character without a gradient. -->
+<path d="m100 278 142-20 107 11-146 19z" fill="url(#h)" opacity=".36"/>
+<!-- Rear leg is folded away from the viewer. -->
+<path d="m203 211-28 46-43-8 38-7 13-39z" fill="#242522" stroke="#242522" stroke-width="3"/>
+<path d="m169 243 9 4" fill="none" stroke="#F1EEE5" stroke-width="2"/>
+<!-- A little front leg strides forward. -->
+<path d="m233 209 24 25 20 28 39-5-28 15-23-1-20-29-35-17z" fill="#F1EEE5" stroke="#242522" stroke-width="3"/>
+<path d="m264 269 14-7 38-5-28 15z" fill="#242522"/>
+<!-- Long back flap suggests both an envelope and a flying courier's coat. -->
+<path d="m192 161-74-22-50 13 75 39 57-5z" fill="#F1EEE5" stroke="#242522" stroke-width="3"/>
+<path d="m68 152 77 20 47-11m-47 11-2 19" fill="none" stroke="#242522" stroke-width="2"/>
+<path d="m81 155 62 35 3-17z" fill="url(#h)" opacity=".7"/>
+<!-- Body is a folded packet. -->
+<path d="m175 153 51-28 47 29-7 37-42 43-61-17-17-25z" fill="#F1EEE5" stroke="#242522" stroke-width="3"/>
+<path d="m175 153 27 33 71-32m-71 32 22 48m-61-17 39-31" fill="none" stroke="#242522" stroke-width="2.6"/>
+<path d="m164 215 38-28 20 45z" fill="url(#h)" opacity=".65"/>
+<!-- The courier head is a letter fold, not a screen. -->
+<path d="m204 105 53-24 42 24-3 46-25 21-57-17-15-19z" fill="#F1EEE5" stroke="#242522" stroke-width="3"/>
+<path d="m204 105 48 23 47-23m-47 23 19 44" fill="none" stroke="#242522" stroke-width="2"/>
+<path d="m293 118 19 10-16 8z" fill="#F05A38" stroke="#242522" stroke-width="2.4"/>
+<path d="M275 127c3-3 7-4 11-2" fill="none" stroke="#242522" stroke-width="3.6"/>
+<!-- Folded delivery cap and peak. -->
+<path d="m191 107 30-45 44-10 30 28 31 5-63 26-23 1z" fill="#242522" stroke="#242522" stroke-width="3"/>
+<path d="m223 65 15 31 49-15" fill="none" stroke="#F1EEE5" stroke-width="1.7"/>
+<path d="m192 106 48-10 56-17-6 10-50 19z" fill="#F05A38"/>
+<!-- Arm reaching around a closed invoice. -->
+<path d="m242 164 24 7 18 18 18-4 8 12-30 8-31-18z" fill="#F1EEE5" stroke="#242522" stroke-width="3"/>
+<path d="m279 200 5-11" fill="none" stroke="#242522" stroke-width="2"/>
+<g transform="rotate(-13 320 185)">
+<path d="M285 166h76v46h-76z" fill="#F05A38" stroke="#242522" stroke-width="3"/>
+<path d="m286 168 37 24 37-24m-73 42 25-21m46 21-24-21" stroke="#242522" fill="none" stroke-width="2"/>
+<path d="m318 189 5-5 5 5-5 5z" fill="#F1EEE5" stroke="#242522" stroke-width="1.4"/>
+</g>
+<!-- Printer's register and three micro marks, not decorative text. -->
+<g fill="none" stroke="#242522" stroke-width="1.2" opacity=".6"><path d="M53 99v-9m4 9v-6m4 6v-9m4 9v-4m4 4v-8m4 8v-9m4 9v-5"/><path d="M373 276h15m-12 4h7"/></g>
+</g></svg>

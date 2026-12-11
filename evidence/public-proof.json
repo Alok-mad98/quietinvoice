@@ -1,0 +1,12 @@
+{
+  "kind": "quietinvoice-aevum-test-payment",
+  "chainId": 44005,
+  "token": "tUSD8",
+  "amount": "0.01",
+  "amountRaw": "10000",
+  "txHash": "0xebaaeb882855afb0c7b9786b6ec43eedd4862119ddc84dbd8d9448058f5684ad",
+  "blockNumber": "5382228",
+  "explorerUrl": "https://explorer-test.qday.info/tx/0xebaaeb882855afb0c7b9786b6ec43eedd4862119ddc84dbd8d9448058f5684ad",
+  "verifiedBy": "QuietInvoice Rust API",
+  "method": "Local test signer; not a Privy sign-in test"
+}
